@@ -1,0 +1,5 @@
+[versions]
+langchain4j = "1.10.0"
+langchain4j-integrations = "1.11.0-beta19"
+junit = "6.0.2"
+logback = "1.5.25"

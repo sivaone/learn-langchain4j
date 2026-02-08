@@ -2,23 +2,25 @@ package com.github.sivaone.ai;
 
 import dev.langchain4j.data.message.SystemMessage;
 import dev.langchain4j.data.message.UserMessage;
-import dev.langchain4j.http.client.jdk.JdkHttpClient;
-import dev.langchain4j.http.client.jdk.JdkHttpClientBuilder;
 import dev.langchain4j.memory.ChatMemory;
 import dev.langchain4j.memory.chat.MessageWindowChatMemory;
 import dev.langchain4j.model.chat.ChatModel;
-import dev.langchain4j.model.openai.OpenAiChatModel;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.net.http.HttpClient;
 import java.util.Scanner;
 
-public class SimpleChatMemory {
+import static com.github.sivaone.ai.ChatModels.getLocalChatModel;
 
-    static Logger logger = LoggerFactory.getLogger(SimpleChatMemory.class);
+public class ChatCompletionWithMemory {
 
-    public static void chatMemoryExample() {
+    static Logger logger = LoggerFactory.getLogger(ChatCompletionWithMemory.class);
+
+    public static void main(String[] args) {
+        chat();
+    }
+
+    public static void chat() {
         ChatModel chatModel = getLocalChatModel();
         SystemMessage systemMessage = SystemMessage.from("You are a polite software consultant with deep " +
                 "expertise in teaching AI and Machine Learning.");
@@ -46,20 +48,4 @@ public class SimpleChatMemory {
         }
     }
 
-    private static ChatModel getLocalChatModel() {
-        // Local
-        HttpClient.Builder httpClientBuilder = HttpClient.newBuilder()
-                .version(HttpClient.Version.HTTP_1_1);
-
-        JdkHttpClientBuilder jdkHttpClientBuilder = JdkHttpClient.builder()
-                .httpClientBuilder(httpClientBuilder);
-
-        ChatModel chatModel = OpenAiChatModel.builder()
-                .httpClientBuilder(jdkHttpClientBuilder)
-                .apiKey("lm-studio")
-                .baseUrl("http://127.0.0.1:1234/v1")
-                .modelName("qwen3-4b-instruct-2507")
-                .build();
-        return chatModel;
-    }
 }
